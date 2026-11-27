@@ -1,0 +1,30 @@
+{
+  "name": "lodestep-desktop",
+  "productName": "Lodestep",
+  "version": "1.0.0",
+  "description": "Lodestep desktop app. Opens the live Lodestep web app.",
+  "author": "Lodestep <lodestep@gmail.com>",
+  "homepage": "https://lodestep.onrender.com",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "app.lodestep.desktop",
+    "productName": "Lodestep",
+    "artifactName": "Lodestep-${version}-${os}-${arch}.${ext}",
+    "directories": { "buildResources": "build" },
+    "files": ["main.js", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "artifactName": "Lodestep-Setup-${version}.${ext}" },
+    "mac": { "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }], "icon": "build/icon.png", "category": "public.app-category.lifestyle", "identity": null },
+    "dmg": { "artifactName": "Lodestep-${version}-mac-${arch}.${ext}" },
+    "linux": { "target": ["AppImage", "deb"], "icon": "build/icon.png", "category": "Utility", "maintainer": "Lodestep <lodestep@gmail.com>", "artifactName": "Lodestep-${version}-linux-${arch}.${ext}" }
+  }
+}
